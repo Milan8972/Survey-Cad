@@ -1,0 +1,6 @@
+{
+  "name": "SurveyPro CAD 2025",
+  "description": "Professional Survey and Road Engineering Automation Suite for AutoCAD 2025 with live WGS84/UTM conversion, KMZ export, Excel clipboard engine, road earthwork profiling, and downloadable C# .NET 8 and AutoLISP source package.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

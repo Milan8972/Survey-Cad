@@ -80,11 +80,12 @@ const
 
 function IsAutoCadRunning(): Boolean;
 var
-  WMIService, Processes: Variant;
+  WMILocator, WMIService, Processes: Variant;
 begin
   Result := False;
   try
-    WMIService := CreateOleObject('WbemScripting.SWbemLocator').ConnectServer('', 'root\cimv2');
+    WMILocator := CreateOleObject('WbemScripting.SWbemLocator');
+    WMIService := WMILocator.ConnectServer('', 'root\cimv2');
     Processes := WMIService.ExecQuery('SELECT Name FROM Win32_Process WHERE Name="acad.exe"');
     Result := (Processes.Count > 0);
   except

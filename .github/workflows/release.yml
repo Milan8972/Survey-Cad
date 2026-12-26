@@ -52,8 +52,10 @@ jobs:
       - name: Build web workbench
         shell: pwsh
         run: |
-          npm ci --prefer-offline --no-audit || npm install --no-audit
+          npm install --legacy-peer-deps --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Install Inno Setup 6
         shell: pwsh
@@ -65,7 +67,10 @@ jobs:
           $stage = Join-Path $env:TEMP "cuix_build"
           if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
           New-Item -ItemType Directory -Force -Path $stage | Out-Null
-          Copy-Item "autocad/UI/cuix_src/*" $stage -Recurse -Force
+          $srcCuix = (Resolve-Path -LiteralPath "autocad/UI/cuix_src").Path
+          Get-ChildItem -LiteralPath $srcCuix -Force | ForEach-Object {
+            Copy-Item -LiteralPath $_.FullName -Destination $stage -Recurse -Force
+          }
 
           Add-Type -AssemblyName System.Drawing
           $imgDir = Join-Path $stage "Images"
@@ -121,9 +126,19 @@ jobs:
           }
 
       - name: Compile Inno Setup Windows Installer EXE
-        shell: cmd
+        shell: pwsh
         run: |
-          "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DAppVersion=${{ steps.ver.outputs.version }} Installer\SurveyPro_Setup.iss
+          $iscc = @(
+            "C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
+            "C:\Program Files\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            $cmd = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+            if ($cmd) { $iscc = $cmd.Source }
+          }
+          if (-not $iscc) { throw "ISCC.exe not found after installing Inno Setup 6." }
+          & $iscc "/DAppVersion=${{ steps.ver.outputs.version }}" "Installer\SurveyPro_Setup.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Package Portable, Unpacked Source & Web Workbench ZIPs
         shell: pwsh

@@ -113,13 +113,13 @@ export function RoadEngineeringView() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>
-          <p className="text-xs font-medium text-slate-500 mb-1">
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
             SPLSEC · SPXSEC · SPGRAD · SPCF · SPVOL · SPROW · Metric Preliminary Design
           </p>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Road Engineering Suite (15 Tools)</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">Road Engineering Suite (15 Tools)</h1>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Preliminary estimate workspace — never invents missing survey levels. Verify final earthwork quantities with approved corridor design templates.
           </p>
         </div>
@@ -131,14 +131,14 @@ export function RoadEngineeringView() {
               setStations(SAMPLE_ROAD_STATIONS);
               setSelectedStationIdx(2);
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer whitespace-nowrap"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Reset Sample
           </button>
           <button
             type="button"
             onClick={() => downloadTextFile('surveypro_road_earthwork.csv', roadReportToCsv(analysis.computed), 'text/csv;charset=utf-8')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-md hover:bg-blue-800 cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-blue-700 dark:bg-blue-600 rounded-md hover:bg-blue-800 dark:hover:bg-blue-500 cursor-pointer whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5" /> Export Report CSV
           </button>
@@ -146,102 +146,102 @@ export function RoadEngineeringView() {
       </div>
 
       {/* KPI Summary */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 border border-slate-200 bg-white rounded-lg divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+      <div className="grid grid-cols-2 lg:grid-cols-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
         <div className="p-4">
-          <div className="text-xs text-slate-500">Total Cut Volume</div>
-          <div className="mt-1 text-xl font-semibold text-red-700 font-mono tabular-nums">
+          <div className="text-xs text-slate-500 dark:text-slate-400">Total Cut Volume</div>
+          <div className="mt-1 text-xl font-semibold text-red-700 dark:text-red-400 font-mono tabular-nums">
             {analysis.totalCutVolume.toFixed(2)} m³
           </div>
-          <div className="text-[11px] text-slate-500">Avg end-area (prelim.)</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">Avg end-area (prelim.)</div>
         </div>
         <div className="p-4">
-          <div className="text-xs text-slate-500">Total Fill Volume</div>
-          <div className="mt-1 text-xl font-semibold text-emerald-700 font-mono tabular-nums">
+          <div className="text-xs text-slate-500 dark:text-slate-400">Total Fill Volume</div>
+          <div className="mt-1 text-xl font-semibold text-emerald-700 dark:text-emerald-400 font-mono tabular-nums">
             {analysis.totalFillVolume.toFixed(2)} m³
           </div>
-          <div className="text-[11px] text-slate-500">Formation width: {formationWidth.toFixed(1)} m</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">Formation width: {formationWidth.toFixed(1)} m</div>
         </div>
         <div className="p-4">
-          <div className="text-xs text-slate-500">Net Earthwork (Fill − Cut)</div>
-          <div className="mt-1 text-xl font-semibold text-slate-900 font-mono tabular-nums">
+          <div className="text-xs text-slate-500 dark:text-slate-400">Net Earthwork (Fill − Cut)</div>
+          <div className="mt-1 text-xl font-semibold text-slate-900 dark:text-slate-100 font-mono tabular-nums">
             {analysis.netVolume >= 0 ? '+' : ''}{analysis.netVolume.toFixed(2)} m³
           </div>
-          <div className="text-[11px] text-slate-500">
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">
             {analysis.netVolume >= 0 ? 'Borrow required' : 'Spoil surplus'}
           </div>
         </div>
         <div className="p-4">
-          <div className="text-xs text-slate-500">Data / ROW Warnings</div>
-          <div className="mt-1 text-xl font-semibold text-amber-700 font-mono tabular-nums">
+          <div className="text-xs text-slate-500 dark:text-slate-400">Data / ROW Warnings</div>
+          <div className="mt-1 text-xl font-semibold text-amber-700 dark:text-amber-400 font-mono tabular-nums">
             {analysis.incompleteCount + analysis.rowExceededCount}
           </div>
-          <div className="text-[11px] text-slate-500">
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">
             {analysis.incompleteCount} missing · {analysis.rowExceededCount} ROW alerts
           </div>
         </div>
       </div>
 
       {/* Road Template Config */}
-      <section className="bg-white border border-slate-200 rounded-lg p-5">
-        <h2 className="text-sm font-semibold text-slate-900 mb-3">Design Parameters (Metric)</h2>
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5">
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">Design Parameters (Metric)</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
           <label className="space-y-1">
-            <span className="text-slate-500">Carriageway (m)</span>
-            <input type="number" step="0.5" value={params.carriagewayWidth} onChange={(e) => setParams({ ...params, carriagewayWidth: Number(e.target.value) || 0 })} className="w-full px-2.5 py-1.5 font-mono border border-slate-200 rounded-md" />
+            <span className="text-slate-500 dark:text-slate-400">Carriageway (m)</span>
+            <input type="number" step="0.5" value={params.carriagewayWidth} onChange={(e) => setParams({ ...params, carriagewayWidth: Number(e.target.value) || 0 })} className="w-full px-2.5 py-1.5 font-mono border border-slate-200 dark:border-slate-800 rounded-md" />
           </label>
           <label className="space-y-1">
-            <span className="text-slate-500">Shoulder/Side (m)</span>
-            <input type="number" step="0.25" value={params.shoulderWidthEach} onChange={(e) => setParams({ ...params, shoulderWidthEach: Number(e.target.value) || 0 })} className="w-full px-2.5 py-1.5 font-mono border border-slate-200 rounded-md" />
+            <span className="text-slate-500 dark:text-slate-400">Shoulder/Side (m)</span>
+            <input type="number" step="0.25" value={params.shoulderWidthEach} onChange={(e) => setParams({ ...params, shoulderWidthEach: Number(e.target.value) || 0 })} className="w-full px-2.5 py-1.5 font-mono border border-slate-200 dark:border-slate-800 rounded-md" />
           </label>
           <label className="space-y-1">
-            <span className="text-slate-500">Cut Slope (H:1V)</span>
-            <input type="number" step="0.25" value={params.cutSlopeHtoV} onChange={(e) => setParams({ ...params, cutSlopeHtoV: Number(e.target.value) || 0 })} className="w-full px-2.5 py-1.5 font-mono border border-slate-200 rounded-md" />
+            <span className="text-slate-500 dark:text-slate-400">Cut Slope (H:1V)</span>
+            <input type="number" step="0.25" value={params.cutSlopeHtoV} onChange={(e) => setParams({ ...params, cutSlopeHtoV: Number(e.target.value) || 0 })} className="w-full px-2.5 py-1.5 font-mono border border-slate-200 dark:border-slate-800 rounded-md" />
           </label>
           <label className="space-y-1">
-            <span className="text-slate-500">Fill Slope (H:1V)</span>
-            <input type="number" step="0.25" value={params.fillSlopeHtoV} onChange={(e) => setParams({ ...params, fillSlopeHtoV: Number(e.target.value) || 0 })} className="w-full px-2.5 py-1.5 font-mono border border-slate-200 rounded-md" />
+            <span className="text-slate-500 dark:text-slate-400">Fill Slope (H:1V)</span>
+            <input type="number" step="0.25" value={params.fillSlopeHtoV} onChange={(e) => setParams({ ...params, fillSlopeHtoV: Number(e.target.value) || 0 })} className="w-full px-2.5 py-1.5 font-mono border border-slate-200 dark:border-slate-800 rounded-md" />
           </label>
           <label className="space-y-1">
-            <span className="text-slate-500">ROW Half-W (m)</span>
-            <input type="number" step="0.5" value={params.rowHalfWidth} onChange={(e) => setParams({ ...params, rowHalfWidth: Number(e.target.value) || 0 })} className="w-full px-2.5 py-1.5 font-mono border border-slate-200 rounded-md" />
+            <span className="text-slate-500 dark:text-slate-400">ROW Half-W (m)</span>
+            <input type="number" step="0.5" value={params.rowHalfWidth} onChange={(e) => setParams({ ...params, rowHalfWidth: Number(e.target.value) || 0 })} className="w-full px-2.5 py-1.5 font-mono border border-slate-200 dark:border-slate-800 rounded-md" />
           </label>
           <label className="space-y-1">
-            <span className="text-slate-500">H Scale (1:X)</span>
-            <input type="number" value={params.horizontalScale} onChange={(e) => setParams({ ...params, horizontalScale: Number(e.target.value) || 1000 })} className="w-full px-2.5 py-1.5 font-mono border border-slate-200 rounded-md" />
+            <span className="text-slate-500 dark:text-slate-400">H Scale (1:X)</span>
+            <input type="number" value={params.horizontalScale} onChange={(e) => setParams({ ...params, horizontalScale: Number(e.target.value) || 1000 })} className="w-full px-2.5 py-1.5 font-mono border border-slate-200 dark:border-slate-800 rounded-md" />
           </label>
           <label className="space-y-1">
-            <span className="text-slate-500">V Scale (1:X)</span>
-            <input type="number" value={params.verticalScale} onChange={(e) => setParams({ ...params, verticalScale: Number(e.target.value) || 100 })} className="w-full px-2.5 py-1.5 font-mono border border-slate-200 rounded-md" />
+            <span className="text-slate-500 dark:text-slate-400">V Scale (1:X)</span>
+            <input type="number" value={params.verticalScale} onChange={(e) => setParams({ ...params, verticalScale: Number(e.target.value) || 100 })} className="w-full px-2.5 py-1.5 font-mono border border-slate-200 dark:border-slate-800 rounded-md" />
           </label>
         </div>
       </section>
 
       {/* L-Section & Cross-Section Plots */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        <section className="xl:col-span-7 bg-white border border-slate-200 rounded-lg p-5 space-y-3">
+        <section className="xl:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-slate-900">L-Section Profile (GL vs FL)</h2>
-            <div className="flex items-center gap-4 text-[11px] text-slate-600">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">L-Section Profile (GL vs FL)</h2>
+            <div className="flex items-center gap-4 text-[11px] text-slate-600 dark:text-slate-400">
               <span>— Ground Level (GL)</span>
-              <span className="text-blue-700 font-medium">— Formation Level (FL)</span>
+              <span className="text-blue-700 dark:text-blue-400 font-medium">— Formation Level (FL)</span>
             </div>
           </div>
           {lSection ? (
-            <div className="drafting-grid border border-slate-200 rounded-md bg-slate-50/40 overflow-hidden">
+            <div className="drafting-grid border border-slate-200 dark:border-slate-800 rounded-md bg-slate-50/40 dark:bg-slate-950/40 overflow-hidden">
               <svg viewBox={`0 0 ${lSection.w} ${lSection.h}`} className="w-full h-64 block">
-                <line x1={lSection.padL} y1={lSection.padT + lSection.plotH} x2={lSection.w - lSection.padR} y2={lSection.padT + lSection.plotH} stroke="#64748B" strokeWidth="1" />
-                <line x1={lSection.padL} y1={lSection.padT} x2={lSection.padL} y2={lSection.padT + lSection.plotH} stroke="#64748B" strokeWidth="1" />
-                <text x={lSection.padL - 8} y={lSection.padT + 8} textAnchor="end" fontSize="10" fill="#475569" fontFamily="IBM Plex Mono">{lSection.maxZ.toFixed(1)}</text>
-                <text x={lSection.padL - 8} y={lSection.padT + lSection.plotH} textAnchor="end" fontSize="10" fill="#475569" fontFamily="IBM Plex Mono">{lSection.minZ.toFixed(1)}</text>
-                <polyline points={lSection.glPoints} fill="none" stroke="#334155" strokeWidth="2" strokeDasharray="5 3" />
-                <polyline points={lSection.flPoints} fill="none" stroke="#1D4ED8" strokeWidth="2.5" />
+                <line x1={lSection.padL} y1={lSection.padT + lSection.plotH} x2={lSection.w - lSection.padR} y2={lSection.padT + lSection.plotH} className="stroke-slate-500 dark:stroke-slate-500" strokeWidth="1" />
+                <line x1={lSection.padL} y1={lSection.padT} x2={lSection.padL} y2={lSection.padT + lSection.plotH} className="stroke-slate-500 dark:stroke-slate-500" strokeWidth="1" />
+                <text x={lSection.padL - 8} y={lSection.padT + 8} textAnchor="end" fontSize="10" className="fill-slate-600 dark:fill-slate-300" fontFamily="IBM Plex Mono">{lSection.maxZ.toFixed(1)}</text>
+                <text x={lSection.padL - 8} y={lSection.padT + lSection.plotH} textAnchor="end" fontSize="10" className="fill-slate-600 dark:fill-slate-300" fontFamily="IBM Plex Mono">{lSection.minZ.toFixed(1)}</text>
+                <polyline points={lSection.glPoints} fill="none" className="stroke-slate-700 dark:stroke-slate-300" strokeWidth="2" strokeDasharray="5 3" />
+                <polyline points={lSection.flPoints} fill="none" className="stroke-blue-700 dark:stroke-blue-400" strokeWidth="2.5" />
                 {analysis.computed.map((s, idx) => (
                   <g key={`${s.chainage}-${idx}`} className="cursor-pointer" onClick={() => setSelectedStationIdx(idx)}>
-                    <line x1={lSection.sx(s.chainage)} y1={lSection.padT} x2={lSection.sx(s.chainage)} y2={lSection.padT + lSection.plotH} stroke={idx === selectedStationIdx ? '#1D4ED8' : '#CBD5E1'} strokeWidth={idx === selectedStationIdx ? 1.5 : 0.75} />
+                    <line x1={lSection.sx(s.chainage)} y1={lSection.padT} x2={lSection.sx(s.chainage)} y2={lSection.padT + lSection.plotH} className={idx === selectedStationIdx ? 'stroke-blue-700 dark:stroke-blue-400' : 'stroke-slate-300 dark:stroke-slate-700'} strokeWidth={idx === selectedStationIdx ? 1.5 : 0.75} />
                     {s.formationLevel !== null && (
-                      <circle cx={lSection.sx(s.chainage)} cy={lSection.sy(s.formationLevel)} r={idx === selectedStationIdx ? 4.5 : 3} fill="#1D4ED8" />
+                      <circle cx={lSection.sx(s.chainage)} cy={lSection.sy(s.formationLevel)} r={idx === selectedStationIdx ? 4.5 : 3} className="fill-blue-700 dark:fill-blue-400" />
                     )}
-                    <text x={lSection.sx(s.chainage)} y={lSection.h - 14} textAnchor="middle" fontSize="9.5" fill="#475569" fontFamily="IBM Plex Mono">
+                    <text x={lSection.sx(s.chainage)} y={lSection.h - 14} textAnchor="middle" fontSize="9.5" className="fill-slate-600 dark:fill-slate-300" fontFamily="IBM Plex Mono">
                       {s.chainage}
                     </text>
                   </g>
@@ -249,45 +249,44 @@ export function RoadEngineeringView() {
               </svg>
             </div>
           ) : (
-            <div className="p-8 text-center text-xs text-slate-500 border border-slate-200 rounded-md">
+            <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800 rounded-md">
               Provide at least 2 stations with valid elevations to plot the L-Section.
             </div>
           )}
         </section>
 
-        <section className="xl:col-span-5 bg-white border border-slate-200 rounded-lg p-5 space-y-3">
+        <section className="xl:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-slate-900">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               Cross-Section · Ch {activeStation ? formatChainage(activeStation.chainage) : '—'}
             </h2>
-            <span className="text-xs font-mono text-slate-500">
+            <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
               {activeStation?.condition ?? 'Incomplete'}
             </span>
           </div>
           {xSection ? (
-            <div className="drafting-grid border border-slate-200 rounded-md bg-slate-50/40 overflow-hidden">
+            <div className="drafting-grid border border-slate-200 dark:border-slate-800 rounded-md bg-slate-50/40 dark:bg-slate-950/40 overflow-hidden">
               <svg viewBox={`0 0 ${xSection.w} ${xSection.h}`} className="w-full h-64 block">
                 {/* ROW Lines */}
-                <line x1={xSection.sx(-params.rowHalfWidth)} y1={xSection.padT} x2={xSection.sx(-params.rowHalfWidth)} y2={xSection.h - xSection.padB} stroke="#D97706" strokeDasharray="4 3" strokeWidth="1.25" />
-                <line x1={xSection.sx(params.rowHalfWidth)} y1={xSection.padT} x2={xSection.sx(params.rowHalfWidth)} y2={xSection.h - xSection.padB} stroke="#D97706" strokeDasharray="4 3" strokeWidth="1.25" />
-                <text x={xSection.sx(-params.rowHalfWidth)} y={xSection.padT + 10} textAnchor="middle" fontSize="9" fill="#B45309" fontFamily="IBM Plex Mono">L ROW</text>
-                <text x={xSection.sx(params.rowHalfWidth)} y={xSection.padT + 10} textAnchor="middle" fontSize="9" fill="#B45309" fontFamily="IBM Plex Mono">R ROW</text>
+                <line x1={xSection.sx(-params.rowHalfWidth)} y1={xSection.padT} x2={xSection.sx(-params.rowHalfWidth)} y2={xSection.h - xSection.padB} className="stroke-amber-600 dark:stroke-amber-400" strokeDasharray="4 3" strokeWidth="1.25" />
+                <line x1={xSection.sx(params.rowHalfWidth)} y1={xSection.padT} x2={xSection.sx(params.rowHalfWidth)} y2={xSection.h - xSection.padB} className="stroke-amber-600 dark:stroke-amber-400" strokeDasharray="4 3" strokeWidth="1.25" />
+                <text x={xSection.sx(-params.rowHalfWidth)} y={xSection.padT + 10} textAnchor="middle" fontSize="9" className="fill-amber-700 dark:fill-amber-300" fontFamily="IBM Plex Mono">L ROW</text>
+                <text x={xSection.sx(params.rowHalfWidth)} y={xSection.padT + 10} textAnchor="middle" fontSize="9" className="fill-amber-700 dark:fill-amber-300" fontFamily="IBM Plex Mono">R ROW</text>
                 {/* Ground line */}
-                <line x1={xSection.sx(-xSection.maxOff)} y1={xSection.sy(xSection.gl)} x2={xSection.sx(xSection.maxOff)} y2={xSection.sy(xSection.gl)} stroke="#334155" strokeDasharray="5 3" strokeWidth="1.75" />
+                <line x1={xSection.sx(-xSection.maxOff)} y1={xSection.sy(xSection.gl)} x2={xSection.sx(xSection.maxOff)} y2={xSection.sy(xSection.gl)} className="stroke-slate-700 dark:stroke-slate-300" strokeDasharray="5 3" strokeWidth="1.75" />
                 {/* Formation polygon */}
                 <polygon
                   points={xSection.formPoly}
-                  fill={activeStation.condition === 'Cut' ? 'rgba(185, 28, 28, 0.14)' : 'rgba(21, 128, 61, 0.14)'}
-                  stroke={activeStation.condition === 'Cut' ? '#B91C1C' : '#15803D'}
+                  className={activeStation.condition === 'Cut' ? 'fill-red-700/15 stroke-red-700 dark:fill-red-500/20 dark:stroke-red-400' : 'fill-emerald-700/15 stroke-emerald-700 dark:fill-emerald-500/20 dark:stroke-emerald-400'}
                   strokeWidth="2"
                 />
                 {/* Centerline */}
-                <line x1={xSection.sx(0)} y1={xSection.padT} x2={xSection.sx(0)} y2={xSection.h - xSection.padB} stroke="#1D4ED8" strokeWidth="1" strokeDasharray="3 3" />
-                <text x={xSection.sx(0)} y={xSection.h - 12} textAnchor="middle" fontSize="9.5" fill="#1D4ED8" fontFamily="IBM Plex Mono">CL 0.0</text>
+                <line x1={xSection.sx(0)} y1={xSection.padT} x2={xSection.sx(0)} y2={xSection.h - xSection.padB} className="stroke-blue-700 dark:stroke-blue-400" strokeWidth="1" strokeDasharray="3 3" />
+                <text x={xSection.sx(0)} y={xSection.h - 12} textAnchor="middle" fontSize="9.5" className="fill-blue-700 dark:fill-blue-400" fontFamily="IBM Plex Mono">CL 0.0</text>
               </svg>
             </div>
           ) : (
-            <div className="p-8 text-center text-xs text-slate-500 border border-slate-200 rounded-md h-64 flex items-center justify-center">
+            <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800 rounded-md h-64 flex items-center justify-center">
               Select a station with both Ground Level (GL) and Formation Level (FL) to render the cross-section.
             </div>
           )}
@@ -295,20 +294,20 @@ export function RoadEngineeringView() {
       </div>
 
       {/* Editable Station Table */}
-      <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold text-slate-900">Profile &amp; Earthwork Schedule</h2>
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Profile &amp; Earthwork Schedule</h2>
           <button
             type="button"
             onClick={addStation}
-            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-700 border border-slate-200 rounded-md hover:bg-slate-50 cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" /> Add Station
           </button>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
+            <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
               <tr>
                 <th className="py-2.5 px-3 font-medium">Ch (m)</th>
                 <th className="py-2.5 px-3 font-medium">GL (m)</th>
@@ -323,19 +322,19 @@ export function RoadEngineeringView() {
                 <th className="py-2.5 px-3 font-medium w-10"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
               {analysis.computed.map((s, idx) => (
                 <tr
                   key={idx}
                   onClick={() => setSelectedStationIdx(idx)}
-                  className={`cursor-pointer ${idx === selectedStationIdx ? 'bg-blue-50/50' : 'hover:bg-slate-50/70'}`}
+                  className={`cursor-pointer ${idx === selectedStationIdx ? 'bg-blue-50/50 dark:bg-blue-950/45' : 'hover:bg-slate-50/70 dark:hover:bg-slate-800/50'}`}
                 >
                   <td className="py-1.5 px-3">
                     <input
                       type="number"
                       value={s.chainage}
                       onChange={(e) => updateStation(idx, { chainage: Number(e.target.value) || 0 })}
-                      className="w-16 font-mono text-xs border border-slate-200 rounded px-1.5 py-1 bg-white"
+                      className="w-16 font-mono text-xs border border-slate-200 dark:border-slate-800 rounded px-1.5 py-1 bg-white dark:bg-slate-900"
                     />
                   </td>
                   <td className="py-1.5 px-3">
@@ -345,7 +344,7 @@ export function RoadEngineeringView() {
                       value={s.groundLevel ?? ''}
                       placeholder="Missing"
                       onChange={(e) => updateStation(idx, { groundLevel: e.target.value === '' ? null : Number(e.target.value) })}
-                      className="w-20 font-mono text-xs border border-slate-200 rounded px-1.5 py-1 bg-white"
+                      className="w-20 font-mono text-xs border border-slate-200 dark:border-slate-800 rounded px-1.5 py-1 bg-white dark:bg-slate-900"
                     />
                   </td>
                   <td className="py-1.5 px-3">
@@ -355,23 +354,23 @@ export function RoadEngineeringView() {
                       value={s.formationLevel ?? ''}
                       placeholder="Missing"
                       onChange={(e) => updateStation(idx, { formationLevel: e.target.value === '' ? null : Number(e.target.value) })}
-                      className="w-20 font-mono text-xs border border-slate-200 rounded px-1.5 py-1 bg-white"
+                      className="w-20 font-mono text-xs border border-slate-200 dark:border-slate-800 rounded px-1.5 py-1 bg-white dark:bg-slate-900"
                     />
                   </td>
-                  <td className="py-2 px-3 font-mono tabular-nums text-right text-slate-700">
+                  <td className="py-2 px-3 font-mono tabular-nums text-right text-slate-700 dark:text-slate-300">
                     {s.gradePercent !== null ? `${s.gradePercent.toFixed(2)}%` : '—'}
                   </td>
                   <td className="py-2 px-3 font-medium whitespace-nowrap">
-                    <span className={s.condition === 'Cut' ? 'text-red-700' : s.condition === 'Fill' ? 'text-emerald-700' : s.condition === 'Incomplete' ? 'text-amber-700' : 'text-slate-600'}>
+                    <span className={s.condition === 'Cut' ? 'text-red-700 dark:text-red-400' : s.condition === 'Fill' ? 'text-emerald-700 dark:text-emerald-400' : s.condition === 'Incomplete' ? 'text-amber-700 dark:text-amber-400' : 'text-slate-600 dark:text-slate-400'}>
                       {s.condition}
                     </span>
                   </td>
-                  <td className="py-2 px-3 font-mono tabular-nums text-right text-slate-700">{s.cutAreaSqm.toFixed(2)}</td>
-                  <td className="py-2 px-3 font-mono tabular-nums text-right text-slate-700">{s.fillAreaSqm.toFixed(2)}</td>
-                  <td className="py-2 px-3 font-mono tabular-nums text-right text-red-700">{s.cutVolumeCum.toFixed(1)}</td>
-                  <td className="py-2 px-3 font-mono tabular-nums text-right text-emerald-700">{s.fillVolumeCum.toFixed(1)}</td>
+                  <td className="py-2 px-3 font-mono tabular-nums text-right text-slate-700 dark:text-slate-300">{s.cutAreaSqm.toFixed(2)}</td>
+                  <td className="py-2 px-3 font-mono tabular-nums text-right text-slate-700 dark:text-slate-300">{s.fillAreaSqm.toFixed(2)}</td>
+                  <td className="py-2 px-3 font-mono tabular-nums text-right text-red-700 dark:text-red-400">{s.cutVolumeCum.toFixed(1)}</td>
+                  <td className="py-2 px-3 font-mono tabular-nums text-right text-emerald-700 dark:text-emerald-400">{s.fillVolumeCum.toFixed(1)}</td>
                   <td className="py-2 px-3 whitespace-nowrap">
-                    <span className={s.rowStatus.startsWith('Exceeds') ? 'text-amber-700 font-medium' : 'text-slate-600'}>
+                    <span className={s.rowStatus.startsWith('Exceeds') ? 'text-amber-700 dark:text-amber-400 font-medium' : 'text-slate-600 dark:text-slate-400'}>
                       {s.rowStatus}
                     </span>
                   </td>
@@ -382,7 +381,7 @@ export function RoadEngineeringView() {
                         e.stopPropagation();
                         removeStation(idx);
                       }}
-                      className="text-slate-400 hover:text-red-700 cursor-pointer"
+                      className="text-slate-400 dark:text-slate-500 hover:text-red-700 dark:hover:text-red-400 cursor-pointer"
                       title="Remove station"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -396,13 +395,13 @@ export function RoadEngineeringView() {
       </section>
 
       {/* Complete 15 Road Tools Index */}
-      <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-200">
-          <h2 className="text-sm font-semibold text-slate-900">15 Road Engineering Tools Reference</h2>
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">15 Road Engineering Tools Reference</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
+            <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
               <tr>
                 <th className="py-2 px-4 font-medium w-10">#</th>
                 <th className="py-2 px-4 font-medium">Tool</th>
@@ -410,13 +409,13 @@ export function RoadEngineeringView() {
                 <th className="py-2 px-4 font-medium">Function</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
               {ROAD_MODULES_CATALOG.map((m) => (
-                <tr key={m.no} className="hover:bg-slate-50/70">
-                  <td className="py-2 px-4 font-mono text-slate-400 tabular-nums">{String(m.no).padStart(2, '0')}</td>
-                  <td className="py-2 px-4 font-medium text-slate-900 whitespace-nowrap">{m.name}</td>
-                  <td className="py-2 px-4 font-mono text-blue-700 whitespace-nowrap">{m.cmd}</td>
-                  <td className="py-2 px-4 text-slate-600">{m.desc}</td>
+                <tr key={m.no} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50">
+                  <td className="py-2 px-4 font-mono text-slate-400 dark:text-slate-500 tabular-nums">{String(m.no).padStart(2, '0')}</td>
+                  <td className="py-2 px-4 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">{m.name}</td>
+                  <td className="py-2 px-4 font-mono text-blue-700 dark:text-blue-400 whitespace-nowrap">{m.cmd}</td>
+                  <td className="py-2 px-4 text-slate-600 dark:text-slate-400">{m.desc}</td>
                 </tr>
               ))}
             </tbody>

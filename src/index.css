@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -22,4 +23,12 @@
     linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+.dark .drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(71, 85, 105, 0.34) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(71, 85, 105, 0.34) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-color: #0b1220;
 }

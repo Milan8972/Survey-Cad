@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MenuGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="SURVEYPRO2025">
+  <MacroGroup Name="SurveyProMacros">
+      <MenuMacro UID="MM_SPEN">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">EN Coord</Name>
+          <Command>^C^CSPEN </Command>
+          <HelpString xlate="true">Click to pick point — displays Easting, Northing &amp; Elevation (LISP ready)</HelpString>
+          <SmallImage Name="Images/SPEN_16.png" />
+          <LargeImage Name="Images/SPEN_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPAREA">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Area Calc</Name>
+          <Command>^C^CSPAREA </Command>
+          <HelpString xlate="true">Click closed polyline — labels area in m², hectares &amp; acres (LISP ready)</HelpString>
+          <SmallImage Name="Images/SPAREA_16.png" />
+          <LargeImage Name="Images/SPAREA_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPTEXT">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Batch Text</Name>
+          <Command>^C^CSPTEXT </Command>
+          <HelpString xlate="true">Click points — places numbered custom text labels (LISP ready)</HelpString>
+          <SmallImage Name="Images/SPTEXT_16.png" />
+          <LargeImage Name="Images/SPTEXT_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPIMP">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Point Import</Name>
+          <Command>^C^CSPIMP </Command>
+          <HelpString xlate="true">Import PENZD CSV points with preview &amp; validation (DLL)</HelpString>
+          <SmallImage Name="Images/SPIMP_16.png" />
+          <LargeImage Name="Images/SPIMP_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPEXP">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Point Export</Name>
+          <Command>^C^CSPEXP </Command>
+          <HelpString xlate="true">Export PENZD coordinates to CSV/Excel (DLL)</HelpString>
+          <SmallImage Name="Images/SPEXP_16.png" />
+          <LargeImage Name="Images/SPEXP_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPPLX">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Poly Vertices</Name>
+          <Command>^C^CSPPLX </Command>
+          <HelpString xlate="true">Export polyline vertices with chainage &amp; XYZ (DLL)</HelpString>
+          <SmallImage Name="Images/SPPLX_16.png" />
+          <LargeImage Name="Images/SPPLX_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPCLIPIN">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Excel to CAD</Name>
+          <Command>^C^CSPCLIPIN </Command>
+          <HelpString xlate="true">Paste copied Excel range as TABLE, MTEXT, or TEXT (DLL)</HelpString>
+          <SmallImage Name="Images/SPCLIPIN_16.png" />
+          <LargeImage Name="Images/SPCLIPIN_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPCLIPOUT">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">CAD to Excel</Name>
+          <Command>^C^CSPCLIPOUT </Command>
+          <HelpString xlate="true">Copy selected CAD coordinates &amp; text for Excel (DLL)</HelpString>
+          <SmallImage Name="Images/SPCLIPOUT_16.png" />
+          <LargeImage Name="Images/SPCLIPOUT_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPTBLIMP">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Table Import</Name>
+          <Command>^C^CSPTBLIMP </Command>
+          <HelpString xlate="true">Import CSV/TSV directly as native AutoCAD Table (DLL)</HelpString>
+          <SmallImage Name="Images/SPTBLIMP_16.png" />
+          <LargeImage Name="Images/SPTBLIMP_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPUTM">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">UTM Settings</Name>
+          <Command>^C^CSPUTM </Command>
+          <HelpString xlate="true">Configure UTM Zone 1-60, Hemisphere, and Datum (DLL)</HelpString>
+          <SmallImage Name="Images/SPUTM_16.png" />
+          <LargeImage Name="Images/SPUTM_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPKML">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">KML Export</Name>
+          <Command>^C^CSPKML </Command>
+          <HelpString xlate="true">Export points, lines, and polygons to KML 2.2 XML (DLL)</HelpString>
+          <SmallImage Name="Images/SPKML_16.png" />
+          <LargeImage Name="Images/SPKML_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPKMZ">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">KMZ Export</Name>
+          <Command>^C^CSPKMZ </Command>
+          <HelpString xlate="true">Export compressed KMZ package for Google Earth Pro (DLL)</HelpString>
+          <SmallImage Name="Images/SPKMZ_16.png" />
+          <LargeImage Name="Images/SPKMZ_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPCH">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Alignment</Name>
+          <Command>^C^CSPCH </Command>
+          <HelpString xlate="true">Select alignment polyline — places chainage labels (LISP ready)</HelpString>
+          <SmallImage Name="Images/SPCH_16.png" />
+          <LargeImage Name="Images/SPCH_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPCHLBL">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Chainage Lbl</Name>
+          <Command>^C^CSPCHLBL </Command>
+          <HelpString xlate="true">Place formatted 0+000.000 chainage labels (LISP ready)</HelpString>
+          <SmallImage Name="Images/SPCHLBL_16.png" />
+          <LargeImage Name="Images/SPCHLBL_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPLSEC">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">L-Section</Name>
+          <Command>^C^CSPLSEC </Command>
+          <HelpString xlate="true">Generate longitudinal ground vs formation profile (DLL)</HelpString>
+          <SmallImage Name="Images/SPLSEC_16.png" />
+          <LargeImage Name="Images/SPLSEC_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPXSEC">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Cross-Section</Name>
+          <Command>^C^CSPXSEC </Command>
+          <HelpString xlate="true">Generate transverse cut/fill cross-sections (DLL)</HelpString>
+          <SmallImage Name="Images/SPXSEC_16.png" />
+          <LargeImage Name="Images/SPXSEC_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPCF">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Cut &amp; Fill</Name>
+          <Command>^C^CSPCF </Command>
+          <HelpString xlate="true">Calculate cut/fill depths and station conditions (DLL)</HelpString>
+          <SmallImage Name="Images/SPCF_16.png" />
+          <LargeImage Name="Images/SPCF_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPVOL">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Earthwork</Name>
+          <Command>^C^CSPVOL </Command>
+          <HelpString xlate="true">Average End-Area cut/fill volume calculation (DLL)</HelpString>
+          <SmallImage Name="Images/SPVOL_16.png" />
+          <LargeImage Name="Images/SPVOL_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPROW">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">ROW Check</Name>
+          <Command>^C^CSPROW </Command>
+          <HelpString xlate="true">Extract &amp; validate Right-of-Way boundaries (DLL)</HelpString>
+          <SmallImage Name="Images/SPROW_16.png" />
+          <LargeImage Name="Images/SPROW_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPCFG">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Configuration</Name>
+          <Command>^C^CSPCFG </Command>
+          <HelpString xlate="true">Units, coordinate order, layers &amp; drawing scales (DLL)</HelpString>
+          <SmallImage Name="Images/SPCFG_16.png" />
+          <LargeImage Name="Images/SPCFG_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPUNIT">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Units</Name>
+          <Command>^C^CSPUNIT </Command>
+          <HelpString xlate="true">Set metric units &amp; precision (LISP ready)</HelpString>
+          <SmallImage Name="Images/SPUNIT_16.png" />
+          <LargeImage Name="Images/SPUNIT_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPLAYER">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Layers</Name>
+          <Command>^C^CSPLAYER </Command>
+          <HelpString xlate="true">Create SurveyPro standard CAD layers (LISP ready)</HelpString>
+          <SmallImage Name="Images/SPLAYER_16.png" />
+          <LargeImage Name="Images/SPLAYER_32.png" />
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="MM_SPHELP">
+        <Macro type="Any">
+          <Revision MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+          <Name xlate="true">Help</Name>
+          <Command>^C^CSPHELP </Command>
+          <HelpString xlate="true">Display SurveyPro CAD 2025 quick reference (LISP ready)</HelpString>
+          <SmallImage Name="Images/SPHELP_16.png" />
+          <LargeImage Name="Images/SPHELP_32.png" />
+        </Macro>
+      </MenuMacro>
+  </MacroGroup>
+  <MenuRoot>
+    <PopMenuRoot>
+      <PopMenu UID="PM_SURVEYPRO_HOME" hasDiesel="false">
+        <Alias>POP_SURVEYPRO</Alias>
+        <Name xlate="true">SurveyPro</Name>
+      <PopMenuItem IsSeparator="false" UID="PMISUB_SURVEY">
+        <NameRef UID="NRSUB_SURVEY" xlate="true">Survey Tools</NameRef>
+        <PopMenu UID="PMSUB_SURVEY" hasDiesel="false">
+          <Name xlate="true">Survey Tools</Name>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPEN">
+          <NameRef UID="NR_SPEN" xlate="true">EN Coord</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPEN" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPAREA">
+          <NameRef UID="NR_SPAREA" xlate="true">Area Calc</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPAREA" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPTEXT">
+          <NameRef UID="NR_SPTEXT" xlate="true">Batch Text</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPTEXT" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPIMP">
+          <NameRef UID="NR_SPIMP" xlate="true">Point Import</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPIMP" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPEXP">
+          <NameRef UID="NR_SPEXP" xlate="true">Point Export</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPEXP" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPPLX">
+          <NameRef UID="NR_SPPLX" xlate="true">Poly Vertices</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPPLX" />
+          </MenuItem>
+        </PopMenuItem>
+        </PopMenu>
+      </PopMenuItem>
+      <PopMenuItem IsSeparator="false" UID="PMISUB_CLIPBOARD">
+        <NameRef UID="NRSUB_CLIPBOARD" xlate="true">Excel Clipboard</NameRef>
+        <PopMenu UID="PMSUB_CLIPBOARD" hasDiesel="false">
+          <Name xlate="true">Excel Clipboard</Name>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPCLIPIN">
+          <NameRef UID="NR_SPCLIPIN" xlate="true">Excel to CAD</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPCLIPIN" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPCLIPOUT">
+          <NameRef UID="NR_SPCLIPOUT" xlate="true">CAD to Excel</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPCLIPOUT" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPTBLIMP">
+          <NameRef UID="NR_SPTBLIMP" xlate="true">Table Import</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPTBLIMP" />
+          </MenuItem>
+        </PopMenuItem>
+        </PopMenu>
+      </PopMenuItem>
+      <PopMenuItem IsSeparator="false" UID="PMISUB_GIS">
+        <NameRef UID="NRSUB_GIS" xlate="true">GIS / KML / KMZ</NameRef>
+        <PopMenu UID="PMSUB_GIS" hasDiesel="false">
+          <Name xlate="true">GIS / KML / KMZ</Name>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPUTM">
+          <NameRef UID="NR_SPUTM" xlate="true">UTM Settings</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPUTM" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPKML">
+          <NameRef UID="NR_SPKML" xlate="true">KML Export</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPKML" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPKMZ">
+          <NameRef UID="NR_SPKMZ" xlate="true">KMZ Export</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPKMZ" />
+          </MenuItem>
+        </PopMenuItem>
+        </PopMenu>
+      </PopMenuItem>
+      <PopMenuItem IsSeparator="false" UID="PMISUB_ROAD">
+        <NameRef UID="NRSUB_ROAD" xlate="true">Road Engineering</NameRef>
+        <PopMenu UID="PMSUB_ROAD" hasDiesel="false">
+          <Name xlate="true">Road Engineering</Name>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPCH">
+          <NameRef UID="NR_SPCH" xlate="true">Alignment</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPCH" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPCHLBL">
+          <NameRef UID="NR_SPCHLBL" xlate="true">Chainage Lbl</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPCHLBL" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPLSEC">
+          <NameRef UID="NR_SPLSEC" xlate="true">L-Section</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPLSEC" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPXSEC">
+          <NameRef UID="NR_SPXSEC" xlate="true">Cross-Section</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPXSEC" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPCF">
+          <NameRef UID="NR_SPCF" xlate="true">Cut &amp; Fill</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPCF" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPVOL">
+          <NameRef UID="NR_SPVOL" xlate="true">Earthwork</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPVOL" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPROW">
+          <NameRef UID="NR_SPROW" xlate="true">ROW Check</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPROW" />
+          </MenuItem>
+        </PopMenuItem>
+        </PopMenu>
+      </PopMenuItem>
+      <PopMenuItem IsSeparator="false" UID="PMISUB_SETTINGS">
+        <NameRef UID="NRSUB_SETTINGS" xlate="true">Settings &amp; Help</NameRef>
+        <PopMenu UID="PMSUB_SETTINGS" hasDiesel="false">
+          <Name xlate="true">Settings &amp; Help</Name>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPCFG">
+          <NameRef UID="NR_SPCFG" xlate="true">Configuration</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPCFG" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPUNIT">
+          <NameRef UID="NR_SPUNIT" xlate="true">Units</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPUNIT" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPLAYER">
+          <NameRef UID="NR_SPLAYER" xlate="true">Layers</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPLAYER" />
+          </MenuItem>
+        </PopMenuItem>
+        <PopMenuItem IsSeparator="false" UID="PMI_SPHELP">
+          <NameRef UID="NR_SPHELP" xlate="true">Help</NameRef>
+          <MenuItem>
+            <MacroRef MenuMacroID="MM_SPHELP" />
+          </MenuItem>
+        </PopMenuItem>
+        </PopMenu>
+      </PopMenuItem>
+      </PopMenu>
+    </PopMenuRoot>
+  </MenuRoot>
+</MenuGroup>

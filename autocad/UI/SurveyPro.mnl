@@ -1,0 +1,54 @@
+;;; ====================================================================
+;;; SurveyPro CAD 2025 — Automatic Loader (SurveyPro.mnl)
+;;; AutoCAD executes this file AUTOMATICALLY when you run CUILOAD
+;;; and select SurveyPro.cuix from the same folder.
+;;; Click any button on the SurveyPro Ribbon or Menu Bar — typing
+;;; LISP commands in the command line is completely optional.
+;;; ====================================================================
+
+(vl-load-com)
+
+;; 1. Ensure both the Ribbon and the classic Menu Bar are visible
+(if (and (getvar "MENUBAR") (= (getvar "MENUBAR") 0))
+  (setvar "MENUBAR" 1))
+
+;; 2. Detect the exact folder containing SurveyPro.cuix / SurveyPro.mnl
+(setq *sp-home*
+  (cond
+    ((findfile "SurveyPro.mnl") (vl-filename-directory (findfile "SurveyPro.mnl")))
+    ((findfile "SurveyPro.cuix") (vl-filename-directory (findfile "SurveyPro.cuix")))
+    (T (getvar "DWGPREFIX"))))
+
+;; 3. Safely load companion AutoLISP modules automatically
+(defun sp:auto-load-lisp (filename / fullpath)
+  (setq fullpath (strcat *sp-home* "\\" filename))
+  (cond
+    ((findfile fullpath)
+     (load fullpath)
+     (princ (strcat "\n[SurveyPro] Loaded " filename)))
+    ((findfile filename)
+     (load (findfile filename))
+     (princ (strcat "\n[SurveyPro] Loaded " filename)))
+    (T nil)))
+
+(sp:auto-load-lisp "SurveyPro_AutoTools.lsp")
+(sp:auto-load-lisp "sp_en.lsp")
+(sp:auto-load-lisp "sp_area.lsp")
+(sp:auto-load-lisp "sp_text.lsp")
+(sp:auto-load-lisp "sp_chainage.lsp")
+
+;; 4. Automatically NETLOAD SurveyPro.CAD2025.dll if placed in the same folder
+(setq *sp-dll* (strcat *sp-home* "\\SurveyPro.CAD2025.dll"))
+(if (findfile *sp-dll*)
+  (progn
+    (vl-catch-all-apply
+      '(lambda () (command "_.NETLOAD" *sp-dll*)))
+    (princ "\n[SurveyPro] Loaded .NET 8 plugin: SurveyPro.CAD2025.dll"))
+  (princ "\n[SurveyPro] LISP tools ready (place SurveyPro.CAD2025.dll here to enable GIS/Clipboard/.NET commands)."))
+
+;; 5. Ensure SurveyPro pull-down menu is loaded into the Menu Bar
+(if (not (menugroup "SURVEYPRO2025"))
+  (princ "\n[SurveyPro] Warning: MenuGroup SURVEYPRO2025 not yet registered."))
+
+(princ "\n[SurveyPro CAD 2025] Ribbon & MenuBar ready. Click tools directly (command line is optional).")
+(princ)

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Type="http://schemas.autodesk.com/autocad/cui/header" Target="/Header.cui" Id="rIdHeader" />
+  <Relationship Type="http://schemas.autodesk.com/autocad/cui/menugroup" Target="/MenuGroup.cui" Id="rIdMenuGroup" />
+  <Relationship Type="http://schemas.autodesk.com/autocad/cui/ribbonroot" Target="/RibbonRoot.cui" Id="rIdRibbonRoot" />
+  <Relationship Type="http://schemas.autodesk.com/autocad/cui/workspaceroot" Target="/WorkspaceRoot.cui" Id="rIdWorkspaceRoot" />
+</Relationships>

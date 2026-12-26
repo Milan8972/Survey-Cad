@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustSection xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileVersion MajorVersion="1" MinorVersion="0" IncrementalVersion="0" UserVersion="1" />
+  <Header>
+    <CommonConfiguration>
+      <CommonItems>
+        <ModifiedRev MajorVersion="25" MinorVersion="0" UserVersion="1" />
+      </CommonItems>
+    </CommonConfiguration>
+    <WorkspaceRoot />
+    <MenuGroupName>SURVEYPRO2025</MenuGroupName>
+    <Description>SurveyPro CAD 2025 Partial Customization (Ribbon + MenuBar + Auto-Load MNL)</Description>
+    <CreatedBy>SurveyPro CAD 2025</CreatedBy>
+    <LastModified>2026-12-26T13:07:59.979Z</LastModified>
+  </Header>
+</CustSection>

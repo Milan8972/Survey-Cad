@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WorkspaceRoot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <WorkspaceConfigRoot />
+  <WSMenuBar>
+    <WSPopMenu UID="WSPM_SURVEYPRO" MenuGroup="SURVEYPRO2025" PopMenuId="PM_SURVEYPRO_HOME" Display="true" />
+  </WSMenuBar>
+  <WSRibbonRoot>
+    <WSRibbonTabSourceReference UID="WSRTR_SURVEYPRO" TabId="RTS_SURVEYPRO" MenuGroup="SURVEYPRO2025" Show="true" />
+  </WSRibbonRoot>
+</WorkspaceRoot>

@@ -65,7 +65,7 @@ function escapeXml(str: string): string {
     .replaceAll("'", '&apos;');
 }
 
-function buildContentTypesXml(): string {
+export function buildContentTypesXml(): string {
   return `<?xml version="1.0" encoding="utf-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="cui" ContentType="application/xml" />
@@ -75,7 +75,7 @@ function buildContentTypesXml(): string {
 </Types>`;
 }
 
-function buildRootRelsXml(): string {
+export function buildRootRelsXml(): string {
   return `<?xml version="1.0" encoding="utf-8"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Type="http://schemas.autodesk.com/autocad/cui/header" Target="/Header.cui" Id="rIdHeader" />
@@ -85,7 +85,7 @@ function buildRootRelsXml(): string {
 </Relationships>`;
 }
 
-function buildHeaderCuiXml(menuGroupName: string): string {
+export function buildHeaderCuiXml(menuGroupName: string): string {
   const now = new Date().toISOString();
   return `<?xml version="1.0" encoding="utf-8"?>
 <CustSection xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
@@ -105,7 +105,7 @@ function buildHeaderCuiXml(menuGroupName: string): string {
 </CustSection>`;
 }
 
-function buildMenuGroupCuiXml(menuGroupName: string): string {
+export function buildMenuGroupCuiXml(menuGroupName: string): string {
   const macrosXml = CUIX_COMMANDS.map((cmd) => {
     const uid = `MM_${cmd.id}`;
     return `      <MenuMacro UID="${uid}">
@@ -160,7 +160,7 @@ ${subMenusXml}
 </MenuGroup>`;
 }
 
-function buildRibbonRootCuiXml(menuGroupName: string): string {
+export function buildRibbonRootCuiXml(menuGroupName: string): string {
   const panelSourcesXml = CUIX_PANEL_ORDER.map((panel) => {
     const cmds = CUIX_COMMANDS.filter((c) => c.panel === panel);
     const buttonsXml = cmds
@@ -198,7 +198,7 @@ ${tabRefsXml}
 </RibbonRoot>`;
 }
 
-function buildWorkspaceRootCuiXml(menuGroupName: string): string {
+export function buildWorkspaceRootCuiXml(menuGroupName: string): string {
   return `<?xml version="1.0" encoding="utf-8"?>
 <WorkspaceRoot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <WorkspaceConfigRoot />

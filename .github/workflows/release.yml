@@ -1,0 +1,148 @@
+name: Release SurveyPro CAD 2025
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.0.0)'
+        required: true
+        default: '1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve release version
+        id: ver
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $v = "${{ github.event.inputs.version }}"
+          } else {
+            $v = "${{ github.ref_name }}".TrimStart('v')
+          }
+          $v = $v -replace '[^0-9.]', ''
+          if ([string]::IsNullOrWhiteSpace($v)) { $v = "1.0.0" }
+          "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          Write-Host "Building SurveyPro CAD 2025 Release v$v"
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies & build web workbench
+        shell: pwsh
+        run: |
+          npm ci --prefer-offline --no-audit || npm install --no-audit
+          npm run build
+
+      - name: Install Inno Setup 6
+        shell: pwsh
+        run: choco install innosetup --no-progress -y
+
+      - name: Package SurveyPro.cuix from unpacked XML source (with generated PNG icons)
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:TEMP "cuix_build"
+          if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "autocad/UI/cuix_src/*" $stage -Recurse -Force
+
+          # Render crisp 16x16 & 32x32 PNG ribbon icons via System.Drawing
+          Add-Type -AssemblyName System.Drawing
+          $imgDir = Join-Path $stage "Images"
+          New-Item -ItemType Directory -Force -Path $imgDir | Out-Null
+          $icons = @(
+            @{id='SPEN';k='EN';c='#1D4ED8'}, @{id='SPAREA';k='AR';c='#1D4ED8'}, @{id='SPTEXT';k='TX';c='#1D4ED8'},
+            @{id='SPIMP';k='IN';c='#0369A1'}, @{id='SPEXP';k='EX';c='#0369A1'}, @{id='SPPLX';k='PL';c='#0369A1'},
+            @{id='SPCLIPIN';k='CI';c='#0F766E'}, @{id='SPCLIPOUT';k='CO';c='#0F766E'}, @{id='SPTBLIMP';k='TB';c='#0F766E'},
+            @{id='SPUTM';k='UT';c='#4338CA'}, @{id='SPKML';k='KM';c='#4338CA'}, @{id='SPKMZ';k='KZ';c='#4338CA'},
+            @{id='SPCH';k='AL';c='#B45309'}, @{id='SPCHLBL';k='CH';c='#B45309'}, @{id='SPLSEC';k='LS';c='#B45309'},
+            @{id='SPXSEC';k='XS';c='#B45309'}, @{id='SPCF';k='CF';c='#B91C1C'}, @{id='SPVOL';k='VL';c='#15803D'},
+            @{id='SPROW';k='RW';c='#B45309'}, @{id='SPCFG';k='CF';c='#334155'}, @{id='SPUNIT';k='UN';c='#334155'},
+            @{id='SPLAYER';k='LY';c='#334155'}, @{id='SPHELP';k='?';c='#334155'}
+          )
+          foreach ($item in $icons) {
+            foreach ($sz in @(16, 32)) {
+              $bmp = New-Object System.Drawing.Bitmap($sz, $sz)
+              $g = [System.Drawing.Graphics]::FromImage($bmp)
+              $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+              $bg = [System.Drawing.ColorTranslator]::FromHtml($item.c)
+              $g.Clear($bg)
+              $font = New-Object System.Drawing.Font("Segoe UI", [float]($sz * 0.38), [System.Drawing.FontStyle]::Bold)
+              $sf = New-Object System.Drawing.StringFormat
+              $sf.Alignment = [System.Drawing.StringAlignment]::Center
+              $sf.LineAlignment = [System.Drawing.StringAlignment]::Center
+              $rect = New-Object System.Drawing.RectangleF(0, 0, $sz, $sz)
+              $g.DrawString($item.k, $font, [System.Drawing.Brushes]::White, $rect, $sf)
+              $bmp.Save((Join-Path $imgDir "$($item.id)_$sz.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+              $font.Dispose(); $g.Dispose(); $bmp.Dispose()
+            }
+          }
+
+          New-Item -ItemType Directory -Force -Path "Installer/Output" | Out-Null
+          New-Item -ItemType Directory -Force -Path "Installer/Payload" | Out-Null
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $cuixOut = (Resolve-Path "Installer/Payload").Path + "\SurveyPro.cuix"
+          if (Test-Path $cuixOut) { Remove-Item $cuixOut -Force }
+          [System.IO.Compression.ZipFile]::CreateFromDirectory($stage, $cuixOut)
+          Copy-Item $cuixOut "Installer/Output/SurveyPro.cuix" -Force
+          Write-Host "Built Installer/Payload/SurveyPro.cuix"
+
+      - name: Stage AutoCAD 2025 Payload
+        shell: pwsh
+        run: |
+          $payload = "Installer/Payload"
+          New-Item -ItemType Directory -Force -Path $payload | Out-Null
+          Copy-Item "autocad/UI/SurveyPro.mnl" $payload -Force
+          Copy-Item "autocad/Lisp/*.lsp" $payload -Force
+          if (Test-Path "autocad/Config/surveypro.config.json") {
+            Copy-Item "autocad/Config/surveypro.config.json" $payload -Force
+          }
+          if (Test-Path "autocad/SurveyPro/bin/Release/net8.0-windows/SurveyPro.CAD2025.dll") {
+            Copy-Item "autocad/SurveyPro/bin/Release/net8.0-windows/SurveyPro.CAD2025.dll" $payload -Force
+          }
+
+      - name: Compile Inno Setup Windows Installer EXE
+        shell: cmd
+        run: |
+          "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DAppVersion=${{ steps.ver.outputs.version }} Installer\SurveyPro_Setup.iss
+
+      - name: Create Portable, Source & Web Release ZIPs
+        shell: pwsh
+        run: |
+          $v = "${{ steps.ver.outputs.version }}"
+          Compress-Archive -Path "Installer/Payload","Installer/Install_SurveyPro.bat","Installer/Install_SurveyPro.ps1","Installer/Uninstall_SurveyPro.bat","Installer/Uninstall_SurveyPro.ps1","Installer/SurveyPro_Setup.iss","Installer/Build_Setup_EXE.bat" -DestinationPath "Installer/Output/SurveyPro-CAD-2025-Portable-$v-win-x64.zip" -Force
+          Compress-Archive -Path "autocad/*","Installer/SurveyPro_Setup.iss","Installer/Build_Setup_EXE.bat","Installer/Install_SurveyPro.bat","Installer/Install_SurveyPro.ps1","README.md" -DestinationPath "Installer/Output/SurveyPro-CAD-2025-Source-$v.zip" -Force
+          Compress-Archive -Path "dist/*" -DestinationPath "Installer/Output/SurveyPro-WebWorkbench-$v.zip" -Force
+
+      - name: Generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          Get-ChildItem "Installer/Output" -File | Where-Object { $_.Name -ne "SHA256SUMS.txt" } | Sort-Object Name | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$h  $($_.Name)"
+          } | Set-Content -Path "Installer/Output/SHA256SUMS.txt" -Encoding UTF8
+          Get-Content "Installer/Output/SHA256SUMS.txt"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            Installer/Output/SurveyPro-CAD-2025-Setup-*.exe
+            Installer/Output/SurveyPro-CAD-2025-Portable-*.zip
+            Installer/Output/SurveyPro-CAD-2025-Source-*.zip
+            Installer/Output/SurveyPro-WebWorkbench-*.zip
+            Installer/Output/SurveyPro.cuix
+            Installer/Output/SHA256SUMS.txt
+          generate_release_notes: true

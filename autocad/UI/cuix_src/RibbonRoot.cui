@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RibbonRoot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <RibbonPanelSourceCollection>
+      <RibbonPanelSource UID="RPS_SURVEY" Text="SURVEY" HiddenInEditor="false">
+        <Name xlate="true">SURVEY</Name>
+        <RibbonRow UID="RROW_SURVEY">
+          <RibbonCommandButton UID="RBTN_SPEN" Id="RBTN_SPEN" Text="EN Coord" TooltipTitle="EN Coord" ButtonStyle="LargeWithText" MenuMacroID="MM_SPEN">
+            <TooltipContent>Click to pick point — displays Easting, Northing &amp; Elevation (LISP ready)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPAREA" Id="RBTN_SPAREA" Text="Area Calc" TooltipTitle="Area Calc" ButtonStyle="LargeWithText" MenuMacroID="MM_SPAREA">
+            <TooltipContent>Click closed polyline — labels area in m², hectares &amp; acres (LISP ready)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPTEXT" Id="RBTN_SPTEXT" Text="Batch Text" TooltipTitle="Batch Text" ButtonStyle="LargeWithText" MenuMacroID="MM_SPTEXT">
+            <TooltipContent>Click points — places numbered custom text labels (LISP ready)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPIMP" Id="RBTN_SPIMP" Text="Point Import" TooltipTitle="Point Import" ButtonStyle="LargeWithText" MenuMacroID="MM_SPIMP">
+            <TooltipContent>Import PENZD CSV points with preview &amp; validation (DLL)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPEXP" Id="RBTN_SPEXP" Text="Point Export" TooltipTitle="Point Export" ButtonStyle="LargeWithText" MenuMacroID="MM_SPEXP">
+            <TooltipContent>Export PENZD coordinates to CSV/Excel (DLL)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPPLX" Id="RBTN_SPPLX" Text="Poly Vertices" TooltipTitle="Poly Vertices" ButtonStyle="LargeWithText" MenuMacroID="MM_SPPLX">
+            <TooltipContent>Export polyline vertices with chainage &amp; XYZ (DLL)</TooltipContent>
+          </RibbonCommandButton>
+        </RibbonRow>
+      </RibbonPanelSource>
+      <RibbonPanelSource UID="RPS_CLIPBOARD" Text="CLIPBOARD" HiddenInEditor="false">
+        <Name xlate="true">CLIPBOARD</Name>
+        <RibbonRow UID="RROW_CLIPBOARD">
+          <RibbonCommandButton UID="RBTN_SPCLIPIN" Id="RBTN_SPCLIPIN" Text="Excel to CAD" TooltipTitle="Excel to CAD" ButtonStyle="LargeWithText" MenuMacroID="MM_SPCLIPIN">
+            <TooltipContent>Paste copied Excel range as TABLE, MTEXT, or TEXT (DLL)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPCLIPOUT" Id="RBTN_SPCLIPOUT" Text="CAD to Excel" TooltipTitle="CAD to Excel" ButtonStyle="LargeWithText" MenuMacroID="MM_SPCLIPOUT">
+            <TooltipContent>Copy selected CAD coordinates &amp; text for Excel (DLL)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPTBLIMP" Id="RBTN_SPTBLIMP" Text="Table Import" TooltipTitle="Table Import" ButtonStyle="LargeWithText" MenuMacroID="MM_SPTBLIMP">
+            <TooltipContent>Import CSV/TSV directly as native AutoCAD Table (DLL)</TooltipContent>
+          </RibbonCommandButton>
+        </RibbonRow>
+      </RibbonPanelSource>
+      <RibbonPanelSource UID="RPS_GIS" Text="GIS" HiddenInEditor="false">
+        <Name xlate="true">GIS</Name>
+        <RibbonRow UID="RROW_GIS">
+          <RibbonCommandButton UID="RBTN_SPUTM" Id="RBTN_SPUTM" Text="UTM Settings" TooltipTitle="UTM Settings" ButtonStyle="LargeWithText" MenuMacroID="MM_SPUTM">
+            <TooltipContent>Configure UTM Zone 1-60, Hemisphere, and Datum (DLL)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPKML" Id="RBTN_SPKML" Text="KML Export" TooltipTitle="KML Export" ButtonStyle="LargeWithText" MenuMacroID="MM_SPKML">
+            <TooltipContent>Export points, lines, and polygons to KML 2.2 XML (DLL)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPKMZ" Id="RBTN_SPKMZ" Text="KMZ Export" TooltipTitle="KMZ Export" ButtonStyle="LargeWithText" MenuMacroID="MM_SPKMZ">
+            <TooltipContent>Export compressed KMZ package for Google Earth Pro (DLL)</TooltipContent>
+          </RibbonCommandButton>
+        </RibbonRow>
+      </RibbonPanelSource>
+      <RibbonPanelSource UID="RPS_ROAD" Text="ROAD" HiddenInEditor="false">
+        <Name xlate="true">ROAD</Name>
+        <RibbonRow UID="RROW_ROAD">
+          <RibbonCommandButton UID="RBTN_SPCH" Id="RBTN_SPCH" Text="Alignment" TooltipTitle="Alignment" ButtonStyle="LargeWithText" MenuMacroID="MM_SPCH">
+            <TooltipContent>Select alignment polyline — places chainage labels (LISP ready)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPCHLBL" Id="RBTN_SPCHLBL" Text="Chainage Lbl" TooltipTitle="Chainage Lbl" ButtonStyle="LargeWithText" MenuMacroID="MM_SPCHLBL">
+            <TooltipContent>Place formatted 0+000.000 chainage labels (LISP ready)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPLSEC" Id="RBTN_SPLSEC" Text="L-Section" TooltipTitle="L-Section" ButtonStyle="LargeWithText" MenuMacroID="MM_SPLSEC">
+            <TooltipContent>Generate longitudinal ground vs formation profile (DLL)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPXSEC" Id="RBTN_SPXSEC" Text="Cross-Section" TooltipTitle="Cross-Section" ButtonStyle="LargeWithText" MenuMacroID="MM_SPXSEC">
+            <TooltipContent>Generate transverse cut/fill cross-sections (DLL)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPCF" Id="RBTN_SPCF" Text="Cut &amp; Fill" TooltipTitle="Cut &amp; Fill" ButtonStyle="LargeWithText" MenuMacroID="MM_SPCF">
+            <TooltipContent>Calculate cut/fill depths and station conditions (DLL)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPVOL" Id="RBTN_SPVOL" Text="Earthwork" TooltipTitle="Earthwork" ButtonStyle="LargeWithText" MenuMacroID="MM_SPVOL">
+            <TooltipContent>Average End-Area cut/fill volume calculation (DLL)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPROW" Id="RBTN_SPROW" Text="ROW Check" TooltipTitle="ROW Check" ButtonStyle="LargeWithText" MenuMacroID="MM_SPROW">
+            <TooltipContent>Extract &amp; validate Right-of-Way boundaries (DLL)</TooltipContent>
+          </RibbonCommandButton>
+        </RibbonRow>
+      </RibbonPanelSource>
+      <RibbonPanelSource UID="RPS_SETTINGS" Text="SETTINGS" HiddenInEditor="false">
+        <Name xlate="true">SETTINGS</Name>
+        <RibbonRow UID="RROW_SETTINGS">
+          <RibbonCommandButton UID="RBTN_SPCFG" Id="RBTN_SPCFG" Text="Configuration" TooltipTitle="Configuration" ButtonStyle="LargeWithText" MenuMacroID="MM_SPCFG">
+            <TooltipContent>Units, coordinate order, layers &amp; drawing scales (DLL)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPUNIT" Id="RBTN_SPUNIT" Text="Units" TooltipTitle="Units" ButtonStyle="LargeWithText" MenuMacroID="MM_SPUNIT">
+            <TooltipContent>Set metric units &amp; precision (LISP ready)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPLAYER" Id="RBTN_SPLAYER" Text="Layers" TooltipTitle="Layers" ButtonStyle="LargeWithText" MenuMacroID="MM_SPLAYER">
+            <TooltipContent>Create SurveyPro standard CAD layers (LISP ready)</TooltipContent>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="RBTN_SPHELP" Id="RBTN_SPHELP" Text="Help" TooltipTitle="Help" ButtonStyle="LargeWithText" MenuMacroID="MM_SPHELP">
+            <TooltipContent>Display SurveyPro CAD 2025 quick reference (LISP ready)</TooltipContent>
+          </RibbonCommandButton>
+        </RibbonRow>
+      </RibbonPanelSource>
+  </RibbonPanelSourceCollection>
+  <RibbonTabSourceCollection>
+    <RibbonTabSource UID="RTS_SURVEYPRO" Text="SurveyPro" Name="SurveyPro CAD 2025" DefaultDisplay="AddToWorkspace" WorkspaceBehavior="MergeTab">
+      <Name xlate="true">SurveyPro</Name>
+      <DisplayName>SURVEYPRO2025</DisplayName>
+        <RibbonPanelSourceReference UID="RPSR_SURVEY" PanelId="RPS_SURVEY" ResizeStyle="Default" />
+        <RibbonPanelSourceReference UID="RPSR_CLIPBOARD" PanelId="RPS_CLIPBOARD" ResizeStyle="Default" />
+        <RibbonPanelSourceReference UID="RPSR_GIS" PanelId="RPS_GIS" ResizeStyle="Default" />
+        <RibbonPanelSourceReference UID="RPSR_ROAD" PanelId="RPS_ROAD" ResizeStyle="Default" />
+        <RibbonPanelSourceReference UID="RPSR_SETTINGS" PanelId="RPS_SETTINGS" ResizeStyle="Default" />
+    </RibbonTabSource>
+  </RibbonTabSourceCollection>
+</RibbonRoot>

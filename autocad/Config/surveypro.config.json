@@ -1,0 +1,22 @@
+{
+  "UtmZone": 45,
+  "Hemisphere": "N",
+  "Datum": "WGS84",
+  "DatumTransformConfirmed": false,
+  "Units": "Meters",
+  "DefaultOrder": "PENZD",
+  "UseWcs": true,
+  "PointLayer": "SP-POINTS",
+  "TextLayer": "SP-TEXT",
+  "RoadLayer": "SP-ROAD",
+  "RowLayer": "SP-ROW",
+  "TextHeight": 1.5,
+  "DecimalPlaces": 3,
+  "CarriagewayWidth": 7,
+  "ShoulderWidthEach": 1.5,
+  "CutSlopeHtoV": 1,
+  "FillSlopeHtoV": 1.5,
+  "RowHalfWidth": 15,
+  "HorizontalScale": 1000,
+  "VerticalScale": 100
+}

@@ -1,0 +1,27 @@
+;;; SurveyPro CAD 2025 - Closed Polyline Area Calculator (sp_area.lsp)
+(defun c:SPAREA (/ ent obj sqm ha ac minpt maxpt cx cy lbl)
+  (vl-load-com)
+  (setq ent (car (entsel "\nSelect closed polyline: ")))
+  (if ent
+    (progn
+      (setq obj (vlax-ename->vla-object ent))
+      (if (and (vlax-property-available-p obj 'Area)
+               (or (= (vla-get-ObjectName obj) "AcDbPolyline")
+                   (= (vla-get-ObjectName obj) "AcDb2dPolyline"))
+               (= (vla-get-Closed obj) :vlax-true))
+        (progn
+          (setq sqm (vla-get-Area obj)
+                ha (/ sqm 10000.0)
+                ac (/ sqm 4046.8564224))
+          (vla-GetBoundingBox obj 'minpt 'maxpt)
+          (setq minpt (vlax-safearray->list minpt)
+                maxpt (vlax-safearray->list maxpt)
+                cx (/ (+ (car minpt) (car maxpt)) 2.0)
+                cy (/ (+ (cadr minpt) (cadr maxpt)) 2.0)
+                lbl (strcat "Area: " (rtos sqm 2 2) " m²\\P"
+                            (rtos ha 2 4) " ha / " (rtos ac 2 4) " ac"))
+          (command "_.MTEXT" (list cx cy 0.0) "_J" "_MC" "_H" 1.5 "_W" 0 lbl "")
+          (princ (strcat "\n[SPAREA] " (rtos sqm 2 3) " m² | " (rtos ha 2 4) " ha | " (rtos ac 2 4) " ac")))
+        (princ "\n[SPAREA Warning] Select a CLOSED polyline.")))
+    (princ "\n[SPAREA] Nothing selected."))
+  (princ))

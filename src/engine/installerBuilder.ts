@@ -77,7 +77,7 @@ export function buildInnoSetupScript(): string {
 #define MyAppPublisher "SurveyPro Engineering"
 #define MyAppURL "https://github.com/your-org/surveypro-cad-2025"
 #define BundleDir "{userappdata}\\Autodesk\\ApplicationPlugins\\SurveyProCAD2025.bundle"
-#define BundleContents "{#BundleDir}\\Contents"
+#define BundleContents "{userappdata}\\Autodesk\\ApplicationPlugins\\SurveyProCAD2025.bundle\\Contents"
 
 [Setup]
 AppId={{B83E9120-2025-4C10-9F01-88E0B1A12025}

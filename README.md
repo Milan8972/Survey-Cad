@@ -13,7 +13,7 @@ Professional Survey & Road Engineering Automation Suite for **AutoCAD 2025** (Wi
 
 ## Automated GitHub Releases
 
-Push a version tag (or run **Actions → Release SurveyPro CAD 2025 → Run workflow** on GitHub):
+Every push to **`main`** automatically builds and publishes a new GitHub Release (`v1.0.<run_number>`). You can also push an explicit version tag (or run **Actions → Auto Build & Release SurveyPro CAD 2025 → Run workflow** on GitHub):
 
 ```bash
 git tag v1.0.0

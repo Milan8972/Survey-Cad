@@ -1,7 +1,9 @@
-name: Release SurveyPro CAD 2025
+name: Auto Build & Release SurveyPro CAD 2025
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'v*.*.*'
   workflow_dispatch:
@@ -14,33 +16,40 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build-release:
+  build-and-release:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Resolve release version
+      - name: Resolve automatic release version & tag
         id: ver
         shell: pwsh
         run: |
           if ("${{ github.event_name }}" -eq "workflow_dispatch") {
-            $v = "${{ github.event.inputs.version }}"
-          } else {
+            $v = "${{ github.event.inputs.version }}".TrimStart('v')
+          } elseif ("${{ github.ref }}" -like "refs/tags/v*") {
             $v = "${{ github.ref_name }}".TrimStart('v')
+          } else {
+            $v = "1.0.${{ github.run_number }}"
           }
           $v = $v -replace '[^0-9.]', ''
-          if ([string]::IsNullOrWhiteSpace($v)) { $v = "1.0.0" }
+          if ([string]::IsNullOrWhiteSpace($v)) { $v = "1.0.${{ github.run_number }}" }
           "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-          Write-Host "Building SurveyPro CAD 2025 Release v$v"
+          "tag=v$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          Write-Host "Auto-releasing SurveyPro CAD 2025: v$v"
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Install dependencies & build web workbench
+      - name: Build web workbench
         shell: pwsh
         run: |
           npm ci --prefer-offline --no-audit || npm install --no-audit
@@ -50,7 +59,7 @@ jobs:
         shell: pwsh
         run: choco install innosetup --no-progress -y
 
-      - name: Package SurveyPro.cuix from unpacked XML source (with generated PNG icons)
+      - name: Build SurveyPro.cuix (OPC archive with PNG icons)
         shell: pwsh
         run: |
           $stage = Join-Path $env:TEMP "cuix_build"
@@ -58,7 +67,6 @@ jobs:
           New-Item -ItemType Directory -Force -Path $stage | Out-Null
           Copy-Item "autocad/UI/cuix_src/*" $stage -Recurse -Force
 
-          # Render crisp 16x16 & 32x32 PNG ribbon icons via System.Drawing
           Add-Type -AssemblyName System.Drawing
           $imgDir = Join-Path $stage "Images"
           New-Item -ItemType Directory -Force -Path $imgDir | Out-Null
@@ -97,9 +105,8 @@ jobs:
           if (Test-Path $cuixOut) { Remove-Item $cuixOut -Force }
           [System.IO.Compression.ZipFile]::CreateFromDirectory($stage, $cuixOut)
           Copy-Item $cuixOut "Installer/Output/SurveyPro.cuix" -Force
-          Write-Host "Built Installer/Payload/SurveyPro.cuix"
 
-      - name: Stage AutoCAD 2025 Payload
+      - name: Stage unpacked AutoCAD 2025 payload
         shell: pwsh
         run: |
           $payload = "Installer/Payload"
@@ -118,7 +125,7 @@ jobs:
         run: |
           "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DAppVersion=${{ steps.ver.outputs.version }} Installer\SurveyPro_Setup.iss
 
-      - name: Create Portable, Source & Web Release ZIPs
+      - name: Package Portable, Unpacked Source & Web Workbench ZIPs
         shell: pwsh
         run: |
           $v = "${{ steps.ver.outputs.version }}"
@@ -133,11 +140,15 @@ jobs:
             $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
             "$h  $($_.Name)"
           } | Set-Content -Path "Installer/Output/SHA256SUMS.txt" -Encoding UTF8
-          Get-Content "Installer/Output/SHA256SUMS.txt"
 
-      - name: Publish GitHub Release
+      - name: Publish GitHub Release automatically
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: SurveyPro CAD 2025 ${{ steps.ver.outputs.tag }}
+          make_latest: 'true'
+          generate_release_notes: true
           files: |
             Installer/Output/SurveyPro-CAD-2025-Setup-*.exe
             Installer/Output/SurveyPro-CAD-2025-Portable-*.zip
@@ -145,4 +156,3 @@ jobs:
             Installer/Output/SurveyPro-WebWorkbench-*.zip
             Installer/Output/SurveyPro.cuix
             Installer/Output/SHA256SUMS.txt
-          generate_release_notes: true
